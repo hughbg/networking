@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include <stdbool.h>
-#define DEFAULT_BUFSIZE 4096
+#define DEFAULT_BUFSIZE 8032
 #define DEFAULT_PROTOCOL "UDP"
 
 enum Program { SENDER, RECEIVER };

@@ -8,7 +8,7 @@
 
 void usage(enum Program which) {
     fprintf(stderr,"Usage: %s [ -h ] [ -b buffer_size ] [ -p TCP|UDP ] %s %sport %s\n\n", which==SENDER?"sender":"receiver",
-            which==SENDER?"[ -u sleeptime ]":"", which==SENDER?"to_host ":"", which==SENDER?"input_file ":"output_file");
+            which==SENDER?"[ -u sleeptime ]":"[ -k ]", which==SENDER?"to_host ":"", which==SENDER?"input_file ":"output_file");
     if ( which == SENDER ) fprintf(stderr, "Send a vdif file to the network.\n");
     else fprintf(stderr, "Receive a VDIF stream transmitted over the network and write it to a file.\n");
     if ( which == SENDER ) {
