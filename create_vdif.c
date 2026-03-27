@@ -271,7 +271,8 @@ int main(int argc, char *argv[]) {
                 if ( !skipping_this_second(args.switcheroo, second) ) {
 
                     if ( to_file ) {    // ignore sequence_number
-                        write(fd, vdif_frame, buf_size-sizeof(SEQUENCE_NUMBER_TYPE));
+                        if ( write(fd, vdif_frame, buf_size-sizeof(SEQUENCE_NUMBER_TYPE)) == -1 )
+                            error(errno, errno, "write");
                     } else {
                         if ( sendto(fd, vtp_frame, buf_size, 0, (struct sockaddr *)&dest_addr, sizeof(dest_addr)) == -1 )
                             error(errno, errno, "sendto");

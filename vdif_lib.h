@@ -1,5 +1,11 @@
 #define HEADER_SIZE 32    // BYTES
 
+#ifdef __cplusplus
+#define EXTERN extern "C"
+#else
+#define EXTERN
+#endif
+
 // Interesting things from the VDIF header
 struct Header {
         unsigned validity;
@@ -19,9 +25,12 @@ struct Header {
 };
 
 // Read and structure header values
-extern struct Header parse_header(unsigned *header);
+EXTERN struct Header parse_header(unsigned *header);
 
 // Print header in known text format that can be piped into other tools
-extern void print_header(struct Header h);
+EXTERN void print_header(struct Header h);
 
-void set_vdif_header(struct Header h, unsigned *header);
+EXTERN void set_vdif_header(struct Header h, unsigned *header);
+
+
+

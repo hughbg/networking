@@ -1,4 +1,4 @@
-COPT = -Wunused-variable
+COPT = -Wunused-variable -O3
 PROG = sender receiver vheader create_vdif spoof_sfxc
 
 all: $(PROG)
@@ -14,7 +14,7 @@ vheader: vheader.c vdif_lib.o
 	gcc $(COPT) -o vheader vheader.c vdif_lib.o
 
 create_vdif: create_vdif.c vdif_lib.o
-	gcc $(COPT) -o create_vdif create_vdif.c vdif_lib.o
+	gcc $(COPT) -o create_vdif create_vdif.c vdif_lib.o 
 
 spoof_sfxc: spoof_sfxc.c
 	gcc $(COPT) spoof_sfxc.c -o spoof_sfxc
