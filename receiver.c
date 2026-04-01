@@ -43,6 +43,12 @@ void use_udp(struct Args args) {
         if ( num == -1 )
             error(errno, errno, "recvfrom");
         if ( num == 0 ) break;
+        // We assume that frames are no split across reads. If they are, then we would need to search for the
+        // sequence number, and assemble split frames.
+        if ( num != (args.sequence_header?args.bufsize+sizeof(uint64_t):args.bufsize) ) {
+            fprintf(stderr, "Invalid size received: %ld\n", num);
+            exit(1);
+        }
         if ( args.sequence_header )  {
             uint64_t sequence_number = *((uint64_t*)buffer);
             //printf("sequence number %lu num %lu\n", sequence_number, num);

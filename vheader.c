@@ -44,7 +44,7 @@ int main(int argc, char *argv[]) {
                 if ( data == NULL ) data = malloc(data_length);  // initialize
 
                 if ( (num=fread(data, 1, data_length, f)) != data_length ) {
-                        fprintf(stderr, "Incomplete frame\n");
+                        fprintf(stderr, "Incomplete frame, read %lu\n", num);
                         return 1;
                 }
 
