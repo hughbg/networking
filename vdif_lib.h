@@ -32,5 +32,8 @@ EXTERN void print_header(struct Header h);
 
 EXTERN void set_vdif_header(struct Header h, unsigned *header);
 
+EXTERN void set_invalid(unsigned *header);
+
+
 
 

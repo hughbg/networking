@@ -107,6 +107,10 @@ void print_header(struct Header h) {
                h.validity, h.legacy, h.seconds_from_ref_epoch, h.unassigned, h.ref_epoch, h.data_frame_number, h.version, h.num_channels, h.data_frame_length, h.data_type, h.bits_per_sample, h.thread_id, h.station_id, h.extended_data_version);
 }
 
+void set_invalid(unsigned *header) {
+        header[0] |= 0x80000000;
+}
+
 /*
 int main() {
         struct Header h, h1;
